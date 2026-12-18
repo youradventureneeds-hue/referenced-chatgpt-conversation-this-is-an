@@ -27,7 +27,7 @@ export default async function Home() {
     },
   });
 
-  const jobs = rawJobs.map((job) => ({
+  const allJobs = rawJobs.map((job) => ({
     id: job.id,
     title: job.title,
     slug: job.slug,
@@ -45,6 +45,12 @@ export default async function Home() {
     },
   }));
 
+  const isIndia = (country: string) => country.trim().toLowerCase() === "india";
+  const indiaJobs = allJobs.filter((job) => isIndia(job.country));
+  const abroadJobs = allJobs.filter((job) => !isIndia(job.country));
+  const abroadCountries = new Set(abroadJobs.map((job) => job.country)).size;
+  const organizationCount = new Set(allJobs.map((job) => job.organization.slug)).size;
+
   return (
     <main>
       <section className="hero">
@@ -57,8 +63,9 @@ export default async function Home() {
           Away from your desk.
         </h1>
         <p>
-          Find meaningful outdoor careers, conservation work and gap-year
-          opportunities—with the confidence to go further.
+          Outdoor careers across India — trek leading, outdoor education,
+          conservation, water sports and more. And when you are ready, the
+          best seasons abroad too.
         </p>
         <form action="/jobs" className="search">
           <input
@@ -66,21 +73,21 @@ export default async function Home() {
             placeholder="Search guide, instructor, conservation…"
           />
           <button>
-            Explore opportunities <span>↗</span>
+            Explore opportunities <span aria-hidden="true">↗</span>
           </button>
         </form>
         <div className="hero-stats">
           <div>
-            <strong>50+</strong>
-            <span>field roles</span>
+            <strong>{indiaJobs.length}</strong>
+            <span>roles in India</span>
           </div>
           <div>
-            <strong>12</strong>
-            <span>regions to explore</span>
+            <strong>{organizationCount}</strong>
+            <span>organizations hiring</span>
           </div>
           <div>
-            <strong>1 place</strong>
-            <span>to begin</span>
+            <strong>{abroadCountries}</strong>
+            <span>countries for your next season abroad</span>
           </div>
         </div>
       </section>
@@ -88,23 +95,47 @@ export default async function Home() {
       <section className="section discover">
         <div className="section-title">
           <div>
-            <p className="eyebrow">FRESH OPPORTUNITIES</p>
+            <p className="eyebrow">OUTDOOR JOBS IN INDIA</p>
             <h2>Make the next season count.</h2>
           </div>
-          <Link href="/jobs">
-            See all jobs <span>→</span>
+          <Link href="/jobs?country=India">
+            See all jobs in India <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="grid">
-          {jobs.length === 0 ? (
-            <p className="text-muted">No published opportunities found.</p>
+          {indiaJobs.length === 0 ? (
+            <p className="muted">
+              New Indian roles are being added every week.{" "}
+              <Link className="text-link" href="/jobs">Browse all opportunities →</Link>
+            </p>
           ) : (
-            jobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))
+            indiaJobs.slice(0, 9).map((job) => <JobCard key={job.id} job={job} />)
           )}
         </div>
       </section>
+
+      {abroadJobs.length > 0 && (
+        <section className="section discover abroad">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">GO ABROAD</p>
+              <h2>Ready for a season overseas?</h2>
+              <p className="muted">
+                Trusted outdoor organizations around the world that hire
+                internationally.
+              </p>
+            </div>
+            <Link href="/jobs?scope=abroad">
+              See all roles abroad <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="grid">
+            {abroadJobs.slice(0, 6).map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="pathways">
         <div>
@@ -117,7 +148,7 @@ export default async function Home() {
           <article>
             <span>01</span>
             <h3>Discover</h3>
-            <p>Search roles by place, season, work type and visa route.</p>
+            <p>Search outdoor roles across India by place, season and work type.</p>
           </article>
           <article>
             <span>02</span>
@@ -131,7 +162,8 @@ export default async function Home() {
             <span>03</span>
             <h3>Go further</h3>
             <p>
-              Apply to trusted organizations shaping outdoor work worldwide.
+              Grow from a first season in India to expeditions and programmes
+              abroad.
             </p>
           </article>
         </div>
@@ -140,10 +172,10 @@ export default async function Home() {
       <section className="split">
         <div>
           <p className="eyebrow">FOR CANDIDATES</p>
-          <h2>Travel-ready roles, without the guesswork.</h2>
+          <h2>Outdoor work in India, without the guesswork.</h2>
           <p>
-            Filter opportunities by visa pathway, season, location and work
-            type. Keep your profile ready for the roles that fit.
+            Filter by category, location, season and work type. Keep your
+            profile ready for the roles that fit — at home or abroad.
           </p>
           <Link className="text-link" href="/jobs">
             Find your next role →
@@ -157,7 +189,7 @@ export default async function Home() {
             programme or organization.
           </p>
           <Link className="button" href="/dashboard">
-            Start hiring <span>↗</span>
+            Start hiring <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

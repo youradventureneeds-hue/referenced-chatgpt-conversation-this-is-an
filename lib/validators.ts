@@ -8,4 +8,5 @@ export const jobQuerySchema = z.object({
  type:z.preprocess(anyFilter,z.enum(['FULL_TIME','PART_TIME','SEASONAL','INTERNSHIP','VOLUNTEER','GAP_YEAR','UNSPECIFIED']).optional()),
  category:z.preprocess(anyFilter,z.string().refine(isJobCategory,'Unknown job category').optional()),
  visa:z.string().max(10).optional(),
+ scope:z.preprocess(anyFilter,z.enum(['india','abroad']).optional()),
 });
