@@ -88,7 +88,7 @@ test('honors robots exclusions and treats server failures as source errors',asyn
 
 test('retries transient failures but never repeatedly requests forbidden pages',async()=>{
  let attempts=0;
- const client=createClient({delay:0,retryDelay:0,fetchImpl:async()=>++attempts<3?new Response('unavailable',{status:503}):new Response('ok')});
+ const client=createClient({delay:0,retryDelay:0,retries:2,fetchImpl:async()=>++attempts<3?new Response('unavailable',{status:503}):new Response('ok')});
  assert.equal((await client.get('https://example.com/feed',{api:true})).text,'ok');assert.equal(attempts,3);
  attempts=0;
  const blocked=createClient({delay:0,retryDelay:0,fetchImpl:async()=>{attempts++;return new Response('forbidden',{status:403})}});
@@ -159,4 +159,22 @@ test('source outages and partial crawls never archive jobs; two weekly complete 
  assert.equal(await reconcileMissing(db,org,complete,{now:new Date('2026-10-06')}),0);
  assert.equal(await reconcileMissing(db,org,complete,{now:new Date('2026-10-12')}),1);
  assert.equal([...state.jobs.values()][0].status,'ARCHIVED');
+});
+
+test('reads role sections from an Indian careers page and skips closed or non-role headings',async()=>{
+ const {extractCareersSections,indianPlace}=await import('../lib/job-scraper.mjs');
+ const org={name:'Example Treks',country:'India',website:'https://example-treks.in'};
+ const html=`<html><body><nav><h3>Trek Leader</h3></nav><main>
+  <h2>Why work with us?</h2><p>We are a friendly team that loves the mountains and has done so for twenty years.</p>
+  <h2>Hiring Process for a Trek Leader</h2><p>Learn more about the six month hiring process and the training involved here.</p>
+  <h3>Trek Leader</h3><p>We are looking for trek leaders to join our teams in Himachal Pradesh and Uttarakhand. This is a seasonal role.</p><ul><li>Basic Mountaineering Course required</li></ul>
+  <h3>Assistant Trek Leader Internship</h3><p>Currently, all positions for assistant trek leaders have been filled. Recruitment stands closed.</p>
+  <div class="card"><h4>Content Writer</h4><p>Create engaging trek stories, blogs and social media content to inspire trekkers.</p><a href="#">Apply Now</a></div>
+ </main><footer><h3>Contact</h3></footer></body></html>`;
+ const {jobs,feedKey}=extractCareersSections(html,'https://example-treks.in/careers',org);
+ assert.deepEqual(jobs.map(j=>j.title),['Trek Leader','Content Writer']);
+ assert.equal(jobs[0].region,'Himachal Pradesh');assert.equal(jobs[0].workType,'SEASONAL');assert.equal(jobs[0].country,'India');
+ assert.ok(jobs.every(j=>j.sourceKey.startsWith(feedKey+':')&&j.employerMatched));
+ assert.ok(!/Apply Now/.test(jobs[1].description));
+ assert.equal(indianPlace('Based in Bengaluru with field travel'),'Bengaluru');assert.equal(indianPlace('Remote role'),undefined);
 });

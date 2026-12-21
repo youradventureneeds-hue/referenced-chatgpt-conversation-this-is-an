@@ -53,6 +53,12 @@ jobs:
       - name: Apply additive schema migrations before a write run
         if: github.event_name == 'schedule' || inputs.preview_only == false
         run: pnpm exec prisma migrate deploy
+      - name: Add or update the researched Indian employers
+        if: github.event_name == 'schedule' || inputs.preview_only == false
+        run: pnpm db:india --write
+      - name: Re-apply automatic job categories
+        if: github.event_name == 'schedule' || inputs.preview_only == false
+        run: pnpm jobs:recategorize --write
       - name: Collect and synchronize official vacancies
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -61,11 +67,17 @@ jobs:
           SCOPE: ${{ inputs.scope }}
         shell: bash
         run: |
-          args=(--report work/weekly-jobs-report.json)
+          args=(--report work/weekly-jobs-report.json --budget 65)
           if [[ "$EVENT_NAME" == "schedule" || "$PREVIEW_ONLY" == "false" ]]; then args+=(--write); fi
           if [[ -n "$ORGANIZATION" ]]; then args+=(--org "$ORGANIZATION"); fi
           if [[ "$SCOPE" == "global" ]]; then args+=(--catalog data/global-organizations.json); fi
           pnpm jobs:sync "${args[@]}"
+      - name: Queue outdoor job-board leads in India for review
+        if: always() && (github.event_name == 'schedule' || inputs.preview_only == false)
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: pnpm jobs:boards --write
       - name: Save source health and publication report
         if: always()
         uses: actions/upload-artifact@v4

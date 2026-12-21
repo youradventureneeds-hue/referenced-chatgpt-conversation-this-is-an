@@ -1,4 +1,5 @@
 import {jobCategoryLabel} from '@/lib/job-categories.mjs';
+import {cleanText,displayLocation,isFillerSummary,workTypeLabel} from '@/lib/listing-text.mjs';
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -52,7 +53,8 @@ export default async function JobDetailPage({
   const formattedSalary =
     job.salaryMin && job.salaryMax
       ? `${job.salaryMin.toLocaleString()}${job.salaryMin===job.salaryMax?"":` - ${job.salaryMax.toLocaleString()}`} ${job.currency}${sourceMetadata?.compensation?.period==="MONTH"?" / month":""}`
-      : "Stipend / Package details on request";
+      : "";
+  const descriptionBody = sourceUrl ? job.description.split("\n\nOriginal vacancy:")[0] : job.description;
 
   return (
     <main className="container" style={{ padding: "4rem 1.5rem", maxWidth: "860px", margin: "0 auto" }}>
@@ -65,19 +67,19 @@ export default async function JobDetailPage({
       <header style={{ marginBottom: "2rem", borderBottom: "1px solid rgba(0,0,0,0.08)", paddingBottom: "2rem" }}>
         <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.75rem" }}>
           <span className="eyebrow">
-            {job.organization.verified ? "✓ Verified Organization" : "Organization"}
+            {job.organization.verified ? "✓ Verified organization" : "Employer"}
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <Link href={`/organizations/${job.organization.slug}`} className="text-link">{job.organization.name}</Link>
         </div>
 
-        <h1 style={{ fontSize: "2.5rem", lineHeight: 1.15, marginBottom: "1rem" }}>{job.title}</h1>
+        <h1 style={{ fontSize: "2.5rem", lineHeight: 1.15, marginBottom: "1rem" }}>{cleanText(job.title)}</h1>
 
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", color: "#666" }}>
-          <span>📍 {job.region ? `${job.region}, ${job.country}` : job.country}</span>
+          {displayLocation(job.region, job.country) && <span>📍 {displayLocation(job.region, job.country)}</span>}
           <Link className="text-link" href={'/jobs?category='+job.category}>{jobCategoryLabel(job.category)}</Link>
-          <span>💼 {job.workType === "UNSPECIFIED" ? "Work type not specified" : job.workType.replace("_", " ")}</span>
-          <span>💰 {formattedSalary}</span>
+          {workTypeLabel(job.workType) && <span>💼 {workTypeLabel(job.workType)}</span>}
+          {formattedSalary && <span>💰 {formattedSalary}</span>}
         </div>
       </header>
 
@@ -85,7 +87,7 @@ export default async function JobDetailPage({
         <div>
           <h2>About the Opportunity</h2>
           <p style={{ lineHeight: 1.7, marginTop: "1rem", whiteSpace: "pre-line" }}>
-            {sourceUrl ? job.description.split("\n\nOriginal vacancy:")[0] : job.description}
+            {isFillerSummary(descriptionBody) ? `The full role description, requirements, pay and how to apply are on ${cleanText(job.organization.name)}’s own vacancy page.` : descriptionBody}
           </p>
           {sourceUrl && <p className="muted">{job.sourceChannel==="INSTAGRAM"?(sourceMetadata?.verification?.checkedAt?"Recruitment details reviewed from Instagram and checked against the employer’s careers page.":"Recruitment details reviewed from Instagram."):job.sourceChannel==="EMPLOYER_SUBMISSION"?"Submitted by an employer and approved by the site owner.":"Checked against the employer’s official careers page."}
             {lastChecked && <> Last checked {new Date(lastChecked).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata" })}.</>}

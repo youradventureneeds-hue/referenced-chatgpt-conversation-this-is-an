@@ -88,3 +88,32 @@ publish PDF-only listings, or use unsupported hiring systems. These are reported
 source-specific adapters. The collector respects robots exclusions, uses bounded
 requests, caps response sizes, caches shared pages, and spaces requests to each host.
 It never attempts to bypass access controls or CAPTCHAs.
+
+## December 2026 changes
+
+- **Run time.** Every run since early November hit the 90-minute GitHub limit and was cancelled, so no
+  results were saved. A run now has a 65-minute crawl budget (`--budget`), each organization gets at
+  most 4 minutes, six organizations are checked at once (`--concurrency`), and the report is saved
+  after every organization. Indian employers are checked first and the rest are shuffled each week,
+  so a slow site can never keep the same organizations waiting.
+- **Indian employers.** `data/india-organizations.json` lists researched Indian trekking, camp and
+  conservation employers with their careers pages. `pnpm db:india --write` adds new ones and fills in
+  missing careers links; the weekly workflow runs it before the crawl.
+- **Careers pages with several roles.** Most Indian operators list roles under headings on one page.
+  `extractCareersSections` reads those role sections on the employer's own site, skips headings such
+  as "Why work with us" and roles marked as filled or closed, and treats the page as a complete
+  snapshot, so a role removed from the page is archived after two weekly runs. Short sections stay
+  in review because they fail the description-length check.
+- **Descriptions.** Imported jobs keep the start of the employer's own description instead of a fixed
+  sentence. Older records are refreshed on their next successful import; until then the site hides
+  the old filler text.
+- **Categories.** Two categories were added: Hospitality & ship crew, and Office & corporate.
+  `pnpm jobs:recategorize --write` re-applies automatic categories (manual ones are kept); the weekly
+  workflow runs it before each import.
+
+## Job-board leads
+
+`pnpm jobs:boards --write` searches Adzuna's official India API for outdoor keywords, filters out
+unrelated listings, and adds the rest to the review queue as `JOB_BOARD` leads. Nothing from a job
+board is published without review. It needs the `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` repository
+secrets (free keys from developer.adzuna.com) and skips itself while they are missing.

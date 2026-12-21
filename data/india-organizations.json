@@ -1,0 +1,290 @@
+[
+ {
+  "name": "Indiahikes",
+  "slug": "indiahikes",
+  "country": "India",
+  "region": "Indian trekking regions",
+  "website": "https://indiahikes.com",
+  "careersUrl": "https://indiahikes.com/team-type/careers",
+  "description": "Indiahikes is one of India’s largest trekking organisations, running Himalayan and Sahyadri treks for thousands of trekkers every year. Its careers page lists trek leader and assistant trek leader internships alongside office and content roles, with a published recruitment process.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://indiahikes.com/team-type/careers",
+   "https://indiahikes.com"
+  ],
+  "roles": "trek leaders, assistant trek leader interns, content and office roles",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Bikat Adventures",
+  "slug": "bikat-adventures",
+  "country": "India",
+  "region": "Himachal Pradesh, Uttarakhand & Ladakh",
+  "website": "https://www.bikatadventures.com",
+  "careersUrl": "https://bikatadventures.com/Home/Pages/careers",
+  "description": "Bikat Adventures runs high-altitude Himalayan treks, mountaineering expeditions, skiing and kayaking courses. It describes itself as an adventure-based learning organisation and recruits trek leaders for Himachal Pradesh, Uttarakhand and Ladakh, as well as marketing and content roles.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://bikatadventures.com/Home/Pages/careers",
+   "https://www.bikatadventures.com"
+  ],
+  "roles": "trek leaders, on-field writers, community and marketing roles",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Trek The Himalayas",
+  "slug": "trek-the-himalayas",
+  "country": "India",
+  "region": "Uttarakhand & Himachal Pradesh",
+  "website": "https://trekthehimalayas.com",
+  "careersUrl": "https://trekthehimalayas.com/career",
+  "description": "Trek The Himalayas organises guided treks across the Indian Himalaya. Its careers page lists trek leader roles with stated requirements such as mountaineering courses, first aid and trekking experience, together with marketing and office positions.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://trekthehimalayas.com/career",
+   "https://trekthehimalayas.com"
+  ],
+  "roles": "trek leaders, marketing and office roles",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Treks and Trails India",
+  "slug": "treks-and-trails-india",
+  "country": "India",
+  "region": "Mumbai, Pune & the Sahyadri",
+  "website": "https://treksandtrails.org",
+  "careersUrl": "https://treksandtrails.org/career",
+  "description": "Treks and Trails India runs weekend treks and outdoor trips in the Sahyadri near Mumbai and Pune. Its careers page lists current openings such as part-time and freelance trek leaders, with travel and living costs covered on tour.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://treksandtrails.org/career",
+   "https://treksandtrails.org"
+  ],
+  "roles": "trek leaders, event and social media roles",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Trekup India",
+  "slug": "trekup-india",
+  "country": "India",
+  "region": "Uttarakhand",
+  "website": "https://www.trekupindia.com",
+  "careersUrl": "https://www.trekupindia.com/careers",
+  "description": "Trekup India operates treks in Uttarakhand, including routes starting from Sankri such as Kedarkantha and Har Ki Dun. Its careers page lists roles across trek operations, equipment and ration management, and visual storytelling.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://www.trekupindia.com/careers",
+   "https://www.trekupindia.com"
+  ],
+  "roles": "trek operations, store and equipment managers, videographers, designers",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Himalayan Hikers",
+  "slug": "himalayan-hikers",
+  "country": "India",
+  "region": "Indian Himalaya",
+  "website": "https://himalayanhikers.in",
+  "careersUrl": "https://himalayanhikers.in/careers",
+  "description": "Himalayan Hikers is a trekking company with more than two decades of experience in the Himalaya. Its careers page lists trek leader positions for guiding groups in the mountains, along with content, design and marketing roles.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://himalayanhikers.in/careers",
+   "https://himalayanhikers.in"
+  ],
+  "roles": "trek leaders, content writers, designers, marketing executives",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Himalayan Dream Treks",
+  "slug": "himalayan-dream-treks",
+  "country": "India",
+  "region": "Indian Himalaya",
+  "website": "https://himalayandreamtreks.in",
+  "careersUrl": "https://himalayandreamtreks.in/career-at-hdt/",
+  "description": "Himalayan Dream Treks organises treks and outdoor adventures in the Himalaya. Its careers page invites applications for trek leader and outdoor roles and offers internships for people starting out or switching careers into the trekking industry.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://himalayandreamtreks.in/career-at-hdt/",
+   "https://himalayandreamtreks.in"
+  ],
+  "roles": "trek leaders, interns",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Himalaya Shelter",
+  "slug": "himalaya-shelter",
+  "country": "India",
+  "region": "Indian Himalaya",
+  "website": "https://www.himalayashelter.com",
+  "careersUrl": "https://www.himalayashelter.com/jobs",
+  "description": "Himalaya Shelter runs Himalayan treks and explains its route into trek leading on its jobs page: new staff work as assistant trek leaders for at least six months, trained and observed by senior leaders, before promotion to trek leader.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://www.himalayashelter.com/jobs",
+   "https://www.himalayashelter.com"
+  ],
+  "roles": "assistant trek leaders, trek leaders",
+  "kind": "trekking",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Summer Camp India",
+  "slug": "summer-camp-india",
+  "country": "India",
+  "region": "Residential camps across India",
+  "website": "https://summercampindia.net",
+  "careersUrl": "https://summercampindia.net/careers",
+  "description": "Summer Camp India runs residential camps for school students in outdoor locations across India. Its careers page recruits activity instructors for programmes such as archery, rifle shooting, mallakhamb, astronomy and photography.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://summercampindia.net/careers",
+   "https://summercampindia.net"
+  ],
+  "roles": "activity instructors, camp mentors",
+  "kind": "camps",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Wildlife SOS",
+  "slug": "wildlife-sos",
+  "country": "India",
+  "region": "Pan-India",
+  "website": "https://wildlifesos.org",
+  "careersUrl": "https://wildlifesos.org/about-us/careers/",
+  "description": "Wildlife SOS rescues and rehabilitates wildlife in India and runs conservation and community programmes. Its careers page lists current openings, from conservation education and community engagement to field researchers for its elephant conservation programme.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://wildlifesos.org/about-us/careers/",
+   "https://wildlifesos.org"
+  ],
+  "roles": "field researchers, conservation educators, community engagement",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Wildlife Conservation Society - India",
+  "slug": "wcs-india",
+  "country": "India",
+  "region": "Bengaluru & field sites across India",
+  "website": "https://india.wcs.org",
+  "careersUrl": "https://india.wcs.org/opportunities",
+  "description": "Wildlife Conservation Society-India works to conserve wildlife backed by science, through field research, community conservation and policy work. It posts openings such as field assistants, field interns and project associates on its opportunities page.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://india.wcs.org/opportunities",
+   "https://india.wcs.org"
+  ],
+  "roles": "field assistants, field interns, project associates",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Centre for Wildlife Studies",
+  "slug": "centre-for-wildlife-studies",
+  "country": "India",
+  "region": "Bengaluru, Karnataka",
+  "website": "https://cwsindia.org",
+  "careersUrl": "https://cwsindia.org/careers",
+  "description": "The Centre for Wildlife Studies is one of India’s oldest wildlife research and conservation organisations. Its careers page lists roles for freshers and experienced professionals across conservation, research, community programmes and support functions.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://cwsindia.org/careers",
+   "https://cwsindia.org"
+  ],
+  "roles": "conservation and research roles, support functions",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "WWF-India",
+  "slug": "wwf-india",
+  "country": "India",
+  "region": "New Delhi & field offices",
+  "website": "https://www.wwfindia.org",
+  "careersUrl": "https://www.wwfindia.org/who_we_are/work_with_us",
+  "description": "WWF-India is one of the largest conservation organisations in India, working on wildlife and nature conservation for over fifty years. Its work-with-us page lists current openings across project, field, communications and leadership roles in several states.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://www.wwfindia.org/who_we_are/work_with_us",
+   "https://www.wwfindia.org"
+  ],
+  "roles": "project officers, coordinators, field roles",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Wildlife Conservation Trust",
+  "slug": "wildlife-conservation-trust",
+  "country": "India",
+  "region": "Mumbai & field sites",
+  "website": "https://www.wildlifeconservationtrust.org",
+  "careersUrl": "https://www.wildlifeconservationtrust.org/get-involved/careers",
+  "description": "Wildlife Conservation Trust works on wildlife conservation and sustainable development around India’s protected areas. Its careers page lists current openings and internships, including field projects such as elephant movement monitoring and riverine wildlife conservation.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://www.wildlifeconservationtrust.org/get-involved/careers",
+   "https://www.wildlifeconservationtrust.org"
+  ],
+  "roles": "project leads, field interns, researchers",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "Bombay Natural History Society",
+  "slug": "bnhs",
+  "country": "India",
+  "region": "Mumbai & field sites",
+  "website": "https://www.bnhs.org",
+  "careersUrl": "https://bnhs.org/career",
+  "description": "The Bombay Natural History Society is a long-established Indian nature conservation and research organisation. Its careers page lists openings such as field assistants for wetland and flyway research and monitoring, together with support roles.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://bnhs.org/career",
+   "https://www.bnhs.org"
+  ],
+  "roles": "field assistants, researchers, support roles",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "ATREE",
+  "slug": "atree",
+  "country": "India",
+  "region": "Bengaluru & field sites",
+  "website": "https://www.atree.org",
+  "careersUrl": "https://www.atree.org/careers/",
+  "description": "The Ashoka Trust for Research in Ecology and the Environment is a non-profit working on conservation, sustainability and environmental research. Its careers page lists research associates, project coordinators and field-oriented restoration roles across India.",
+  "researchStatus": "researched",
+  "evidenceType": "official-careers-page",
+  "sourceUrls": [
+   "https://www.atree.org/careers/",
+   "https://www.atree.org"
+  ],
+  "roles": "research associates, project coordinators, field roles",
+  "kind": "conservation",
+  "checkedAt": "2026-12-18"
+ }
+]

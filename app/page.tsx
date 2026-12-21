@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { JobCard } from "@/components/job-card";
+import { cardSummary, displayLocation } from "@/lib/listing-text.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +32,12 @@ export default async function Home() {
     id: job.id,
     title: job.title,
     slug: job.slug,
-    summary: job.description.split("\n\nOriginal vacancy:")[0],
+    summary: cardSummary(job.description),
     jobType: job.workType,
     category:job.category,
     country:job.country,
     sponsorshipAvailable: job.visaSponsorship,
-    location: job.region ? `${job.region}, ${job.country}` : job.country,
+    location: displayLocation(job.region, job.country),
     organization: {
       name: job.organization.name,
       slug: job.organization.slug,
@@ -48,6 +49,12 @@ export default async function Home() {
   const isIndia = (country: string) => country.trim().toLowerCase() === "india";
   const indiaJobs = allJobs.filter((job) => isIndia(job.country));
   const abroadJobs = allJobs.filter((job) => !isIndia(job.country));
+  // Every role stays on the jobs page; the homepage features hands-on field roles first.
+  const supportCategories = new Set(["OFFICE_CORPORATE", "HOSPITALITY_CREW", "OPERATIONS_SUPPORT"]);
+  const featuredAbroad = [
+    ...abroadJobs.filter((job) => !supportCategories.has(job.category)),
+    ...abroadJobs.filter((job) => supportCategories.has(job.category)),
+  ];
   const abroadCountries = new Set(abroadJobs.map((job) => job.country)).size;
   const organizationCount = new Set(allJobs.map((job) => job.organization.slug)).size;
 
@@ -130,7 +137,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="grid">
-            {abroadJobs.slice(0, 6).map((job) => (
+            {featuredAbroad.slice(0, 6).map((job) => (
               <JobCard key={job.id} job={job} />
             ))}
           </div>

@@ -21,3 +21,13 @@ Apply the additive Prisma migration before deployment. Run the workflow once wit
 Keep the admin key in a password manager. If lost, replace ADMIN_REVIEW_KEY in Vercel's environment settings and redeploy. Check GitHub Actions if the heartbeat stops. GitHub may disable scheduled workflows on inactive public repositories; re-enable the workflow in Actions.
 
 Privacy and deletion contact: youradventureneeds@gmail.com, also published at /privacy and /data-deletion.
+
+## Hiring-post detection (December 2026)
+
+`recruitmentSignal` recognizes hiring posts in English, Hindi and Hinglish ("we're hiring", "trek
+leaders needed", "send your CV", "DM to apply", "भर्ती", "zarurat hai" and hiring hashtags) while
+ignoring ordinary trip posts and course registrations. `extractInstagramFields` pre-fills the review
+draft with the role, Indian place, work type, any deadline, and how to apply (email, link or DM).
+Posts whose hiring details appear only inside the image still need visual review. In the review
+queue, a lead from an employer that is not in the directory can create a basic, unverified
+employer page (name and country) when it is approved.
