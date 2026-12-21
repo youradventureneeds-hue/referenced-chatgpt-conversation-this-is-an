@@ -21,9 +21,9 @@ export default async function OrganizationsPage({ searchParams }: { searchParams
   });
   const countries = await prisma.organization.findMany({ select: { country: true }, distinct: ["country"], orderBy: { country: "asc" } });
   return <main className="section organization-directory">
-    <header style={{ marginBottom: "2.5rem" }}>
+    <header className="page-head">
       <p className="eyebrow">Directory</p><h1>Outdoor organizations</h1>
-      <p className="muted">Explore {organizations.length} outdoor programmes, expedition operators, and wilderness schools.</p>
+      <p className="lead">Explore {organizations.length} outdoor programmes, expedition operators, and wilderness schools.</p>
     </header>
     <form className="filters" action="/organizations">
       <input name="q" defaultValue={query} placeholder="Search organizations, roles, or regions" aria-label="Search organizations" />
@@ -38,7 +38,7 @@ export default async function OrganizationsPage({ searchParams }: { searchParams
     <div className="grid">{organizations.map(org => {
       const identity = organizationIdentity(org);
       return <article key={org.id} className="card organization-card">
-        <div className="organization-card-meta"><span className="eyebrow">{org.verified ? "✓ Verified Partner" : "Organization"}</span><span>{org.country}</span></div>
+        <div className="organization-card-meta"><span className="eyebrow">{org.verified ? "✓ Verified employer" : ""}</span><span>{org.country}</span></div>
         <Link href={`/organizations/${org.slug}`} className="organization-card-heading">
           <OrganizationLogo name={org.name} src={identity.logo} darkBackground={identity.darkBackground} /><h3>{org.name}</h3>
         </Link>
