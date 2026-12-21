@@ -163,6 +163,8 @@ footer{background:var(--ink);color:#C8D6CB}
  .signpost-pole{left:30px}
  .region-map{grid-template-columns:repeat(2,minmax(0,1fr))}
  .region-tile{grid-row:auto!important;grid-column:auto!important}
+ .region-tile.level-0:not([aria-pressed="true"]){display:none}
+ .finder-tabs [role="tab"]{padding:12px 10px 10px;font-size:.95rem}
  .month-strip{grid-template-columns:repeat(6,minmax(0,1fr))}
  .season-row{grid-template-columns:repeat(12,minmax(0,1fr))}
  .season-band{font-size:.72rem;padding:0 8px}
