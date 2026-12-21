@@ -105,7 +105,7 @@ footer{background:var(--ink);color:#C8D6CB}
 .signpost-inner{max-width:1280px;margin:0 auto;padding:clamp(44px,6vw,88px) max(5vw,24px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .signpost-hero .display{color:#fff;font-size:clamp(3rem,6.4vw,5.8rem);margin-bottom:22px}
 .signpost-copy p{font-size:1.12rem;max-width:34em;color:#C8D6CB;margin:0 0 28px}
-.signpost-hero .explorer-search input{border-color:#fff}
+
 .signpost{position:relative;display:flex;flex-direction:column;gap:14px;padding:8px 0 36px 18px}
 .signpost-pole{position:absolute;left:46px;top:0;bottom:0;width:18px;background:var(--contour);border-radius:3px}
 .sign{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;width:min(440px,94%);min-height:62px;box-shadow:none;border-radius:0;background:#F6F8F2;color:var(--ink);transition:transform .15s ease,background .15s}
@@ -169,3 +169,56 @@ footer{background:var(--ink);color:#C8D6CB}
  .season-row{grid-template-columns:repeat(12,minmax(0,1fr))}
  .season-band{font-size:.72rem;padding:0 8px}
 }
+
+/* ---------- One system for every page ----------
+   Panels and cards: square-ish 4px corners, a 1px line, no shadow.
+   Fields and buttons: 6px corners, 2px borders. Labels: sentence case. */
+:root{--radius:4px;--radius-control:6px;--line-strong:#97A49C}
+.card,.employer-panel,.intake-card,.forum-guidelines,.forum-replies,.employer-section fieldset,.employer-totals>div{border-radius:var(--radius)!important;box-shadow:none!important;border:1px solid var(--line);background:var(--paper-2)}
+.card:hover{transform:none!important;box-shadow:none!important;border-color:var(--ink)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{border:2px solid var(--line-strong);border-radius:var(--radius-control)!important;background:#fff;padding:12px 14px;font:inherit;color:var(--ink);box-shadow:none!important}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--ink)}
+.search input,.filters input,.filters select,.explorer-search input{border:2px solid var(--line-strong)!important}
+.button-secondary,.secondary,.employer-text-button,.candidate-secondary,.reject{background:transparent!important;color:var(--ink)!important;border:2px solid var(--ink)!important;box-shadow:none!important;border-radius:var(--radius-control)!important}
+.button-secondary:hover,.secondary:hover,.employer-text-button:hover,.candidate-secondary:hover,.reject:hover{background:#fff!important;transform:none}
+.button-wide{width:100%;justify-content:center}
+main h1:not(.display){font-size:clamp(2.2rem,5vw,4rem);line-height:.98;letter-spacing:-.035em;font-stretch:118%;font-weight:900}
+
+/* Page layout shared by job, employer and other detail pages */
+.page{max-width:1280px;margin:0 auto;padding:36px max(5vw,24px) 72px}
+.page-back{margin:0 0 20px}
+.page-head{padding-bottom:24px;margin-bottom:32px;border-bottom:2px solid var(--ink)}
+.page-head .eyebrow a{color:inherit}
+.page-title{margin:6px 0 16px}
+.job-head{border-top:6px solid var(--terrain);padding-top:20px}
+.org-head{display:flex;gap:24px;align-items:center}
+.org-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0}
+.tag-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.tag-list li{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:4px 10px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.tag-list .tag-terrain{border-color:var(--terrain);color:var(--terrain)}
+.tag-list .tag-terrain a{color:inherit}
+.tag-list .tag-season{border-color:var(--water);color:var(--water)}
+.page-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:48px;align-items:start}
+.prose h2{font-size:1.4rem;font-stretch:112%;margin:32px 0 10px}
+.prose h2:first-child{margin-top:0}
+.prose p{max-width:70ch;line-height:1.7}
+.prose .job-list{margin-top:8px}
+.plain-list{padding-left:20px;line-height:1.8}
+.panel{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:sticky;top:104px}
+.panel-title{font-size:1.1rem;margin:24px 0 8px}
+.panel>.panel-title:first-child{margin-top:0}
+.facts{margin:0}
+.facts div{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:.85rem;color:var(--muted);font-weight:700}
+.facts dd{margin:2px 0 0}
+
+/* Homepage hero on the same light ground as every other page */
+.signpost-hero{background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink)}
+.signpost-hero .display{color:var(--ink)}
+.signpost-copy p{color:var(--muted)}
+.sign{background:var(--ink);color:#F6F8F2}
+.sign:hover{background:#24514A}
+.sign[aria-pressed="true"]{background:var(--gear);color:#1A1A12}
+.sign:focus-visible{outline-color:var(--water)}
+
+@media(max-width:860px){.page-grid{grid-template-columns:1fr}.panel{position:static}.org-head{flex-direction:column;align-items:flex-start}}

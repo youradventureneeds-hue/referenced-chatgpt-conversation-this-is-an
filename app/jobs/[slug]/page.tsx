@@ -1,5 +1,7 @@
 import {jobCategoryLabel} from '@/lib/job-categories.mjs';
 import {cleanText,displayLocation,isFillerSummary,workTypeLabel} from '@/lib/listing-text.mjs';
+import {effectiveCategory,terrainFor} from '@/lib/terrain.mjs';
+import {facetsFor,CERTIFICATES} from '@/lib/job-facets.mjs';
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -56,78 +58,71 @@ export default async function JobDetailPage({
       : "";
   const descriptionBody = sourceUrl ? job.description.split("\n\nOriginal vacancy:")[0] : job.description;
 
+  const category = effectiveCategory(job);
+  const terrain = terrainFor(category);
+  const facets = facetsFor({ ...job, category, jobType: job.workType });
+  const place = displayLocation(job.region, job.country);
+  const type = workTypeLabel(job.workType);
+  const certificateNames = facets.certificates.map((key: string) => CERTIFICATES.find((c) => c.key === key)?.label || key);
+  const sourceNote = job.sourceChannel === "INSTAGRAM"
+    ? (sourceMetadata?.verification?.checkedAt ? "Details reviewed from Instagram and checked against the employer’s careers page." : "Details reviewed from Instagram.")
+    : job.sourceChannel === "EMPLOYER_SUBMISSION" ? "Submitted by the employer and checked before publishing." : "Checked against the employer’s official careers page.";
+  const eligibility = importedSource && !job.visaSponsorship
+    ? "The listing does not confirm work authorisation or visa sponsorship. Check the employer’s original listing."
+    : job.visaSponsorship
+    ? `Visa sponsorship is available. ${job.visaEligibilityNote || "Check the programme requirements."}`
+    : `No visa sponsorship. ${job.visaEligibilityNote || "You need valid work authorisation."}`;
+
   return (
-    <main className="container" style={{ padding: "4rem 1.5rem", maxWidth: "860px", margin: "0 auto" }}>
-      <nav style={{ marginBottom: "2rem" }}>
-        <Link href="/jobs" className="text-link">
-          ← Back to all opportunities
-        </Link>
-      </nav>
+    <main className="page" style={{ ["--terrain" as string]: terrain.ink }}>
+      <p className="page-back"><Link href="/jobs" className="text-link">← All jobs</Link></p>
 
-      <header style={{ marginBottom: "2rem", borderBottom: "1px solid rgba(0,0,0,0.08)", paddingBottom: "2rem" }}>
-        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.75rem" }}>
-          <span className="eyebrow">
-            {job.organization.verified ? "✓ Verified organization" : "Employer"}
-          </span>
-          <span aria-hidden="true">·</span>
-          <Link href={`/organizations/${job.organization.slug}`} className="text-link">{job.organization.name}</Link>
-        </div>
-
-        <h1 style={{ fontSize: "2.5rem", lineHeight: 1.15, marginBottom: "1rem" }}>{cleanText(job.title)}</h1>
-
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", color: "#666" }}>
-          {displayLocation(job.region, job.country) && <span>📍 {displayLocation(job.region, job.country)}</span>}
-          <Link className="text-link" href={'/jobs?category='+job.category}>{jobCategoryLabel(job.category)}</Link>
-          {workTypeLabel(job.workType) && <span>💼 {workTypeLabel(job.workType)}</span>}
-          {formattedSalary && <span>💰 {formattedSalary}</span>}
-        </div>
+      <header className="page-head job-head">
+        <p className="eyebrow">
+          <Link href={`/organizations/${job.organization.slug}`}>{cleanText(job.organization.name)}</Link>
+          {job.organization.verified && <span className="verified"> ✓ Verified</span>}
+        </p>
+        <h1 className="page-title">{cleanText(job.title)}</h1>
+        <ul className="tag-list" aria-label="Key details">
+          <li className="tag-terrain"><Link href={"/jobs?category=" + category}>{jobCategoryLabel(category)}</Link></li>
+          {place && <li>{place}</li>}
+          {type && <li>{type}</li>}
+          {facets.season.key !== "year-round" && facets.season.key !== "seasonal" && <li className="tag-season">{facets.season.label}</li>}
+          {formattedSalary && <li>{formattedSalary}</li>}
+        </ul>
       </header>
 
-      <section className="candidate-job-detail-grid" style={{ display: "grid", gap: "2rem", gridTemplateColumns: "2fr 1fr" }}>
-        <div>
-          <h2>About the Opportunity</h2>
-          <p style={{ lineHeight: 1.7, marginTop: "1rem", whiteSpace: "pre-line" }}>
+      <div className="page-grid">
+        <div className="prose">
+          <h2>About the role</h2>
+          <p style={{ whiteSpace: "pre-line" }}>
             {isFillerSummary(descriptionBody) ? `The full role description, requirements, pay and how to apply are on ${cleanText(job.organization.name)}’s own vacancy page.` : descriptionBody}
           </p>
-          {sourceUrl && <p className="muted">{job.sourceChannel==="INSTAGRAM"?(sourceMetadata?.verification?.checkedAt?"Recruitment details reviewed from Instagram and checked against the employer’s careers page.":"Recruitment details reviewed from Instagram."):job.sourceChannel==="EMPLOYER_SUBMISSION"?"Submitted by an employer and approved by the site owner.":"Checked against the employer’s official careers page."}
+          {sourceUrl && <p className="muted">{sourceNote}
             {lastChecked && <> Last checked {new Date(lastChecked).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata" })}.</>}
-            {" "}<a className="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{job.sourceChannel==="INSTAGRAM"?"View Instagram source ↗":"Read the full vacancy ↗"}</a>
+            {" "}<a className="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{job.sourceChannel === "INSTAGRAM" ? "See the Instagram post" : "Read the full vacancy"}</a>
           </p>}
 
-          <h3 style={{ marginTop: "2rem" }}>Visa & Work Eligibility</h3>
-          <p style={{ lineHeight: 1.6, color: "#444" }}>
-            {importedSource && !job.visaSponsorship
-              ? "Work authorization and sponsorship were not confirmed. Check the employer’s original listing."
-              : job.visaSponsorship
-              ? `✓ Visa sponsorship available: ${job.visaEligibilityNote || "Check program requirements."}`
-              : `✕ No sponsorship: ${job.visaEligibilityNote || "Candidates must hold valid work authorization."}`}
-          </p>
+          {certificateNames.length > 0 && <>
+            <h2>Certificates the listing mentions</h2>
+            <ul className="plain-list">{certificateNames.map((name: string) => <li key={name}>{name}</li>)}</ul>
+          </>}
+
+          <h2>Visa and work eligibility</h2>
+          <p>{eligibility}</p>
         </div>
 
-        <aside style={{ background: "#f8f9fa", padding: "1.5rem", borderRadius: "8px", height: "fit-content" }}>
-          <h3>Organization Overview</h3>
-          <p style={{ fontSize: "0.95rem", color: "#555", margin: "0.75rem 0 1.25rem" }}>
-            {job.organization.description}
-          </p>
-          <p><Link href={`/organizations/${job.organization.slug}#current-openings`} className="text-link">View organization and current openings ↗</Link></p>
-
-          {job.organization.website && (
-            <a
-              href={job.organization.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-              style={{ display: "inline-block", marginBottom: "1.5rem" }}
-            >
-              Visit website ↗
-            </a>
-          )}
-
-          {applicationUrl ? <a className="button" href={applicationUrl} target="_blank" rel="noopener noreferrer"
-            style={{ width: "100%", justifyContent: "center", padding: "0.75rem 1rem" }}>{job.sourceChannel==="INSTAGRAM"&&!sourceMetadata?.applicationUrl?"View recruitment source ↗":"Apply on employer’s website ↗"}</a> : <p>See the job description for application instructions, or contact the organization through its website.</p>}
+        <aside className="panel">
+          {applicationUrl
+            ? <a className="button button-wide" href={applicationUrl} target="_blank" rel="noopener noreferrer">{job.sourceChannel === "INSTAGRAM" && !sourceMetadata?.applicationUrl ? "See how to apply" : "Apply on the employer’s site"}</a>
+            : <p>See the description for how to apply, or contact the employer through their website.</p>}
           <CandidateJobActions jobId={job.id} slug={job.slug}/>
+          <h2 className="panel-title">About {cleanText(job.organization.name)}</h2>
+          {job.organization.description && <p className="muted">{job.organization.description}</p>}
+          <p><Link href={`/organizations/${job.organization.slug}#current-openings`} className="text-link">See the employer and their other jobs</Link></p>
+          {job.organization.website && <p><a href={job.organization.website} target="_blank" rel="noopener noreferrer" className="text-link">Visit their website</a></p>}
         </aside>
-      </section>
+      </div>
     </main>
   );
 }

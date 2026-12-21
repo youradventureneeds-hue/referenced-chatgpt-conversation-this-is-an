@@ -22,7 +22,7 @@ export default async function OrganizationsPage({ searchParams }: { searchParams
   const countries = await prisma.organization.findMany({ select: { country: true }, distinct: ["country"], orderBy: { country: "asc" } });
   return <main className="section organization-directory">
     <header style={{ marginBottom: "2.5rem" }}>
-      <p className="eyebrow">DIRECTORY</p><h1>Outdoor Organizations</h1>
+      <p className="eyebrow">Directory</p><h1>Outdoor organizations</h1>
       <p className="muted">Explore {organizations.length} outdoor programmes, expedition operators, and wilderness schools.</p>
     </header>
     <form className="filters" action="/organizations">
