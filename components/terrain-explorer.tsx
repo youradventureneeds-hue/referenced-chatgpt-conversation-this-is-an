@@ -41,7 +41,7 @@ export function TerrainExplorer({jobs}:{jobs:ExplorerJob[]}){
   <div className="explorer-controls">
    <div className="terrain-picker" role="group" aria-label="Choose a terrain">
     <button type="button" className="terrain-chip" aria-pressed={terrain===null} onClick={()=>setTerrain(null)} style={{['--chip' as string]:'#183B34'}}>All terrain <span>{countFor(null)}</span></button>
-    {TERRAINS.map(t=><button key={t.key} type="button" className="terrain-chip" aria-pressed={terrain===t.key} onClick={()=>setTerrain(terrain===t.key?null:t.key)} style={{['--chip' as string]:t.ink}}>{t.label} <span>{countFor(t.key)}</span></button>)}
+    {TERRAINS.map(t=><button key={t.key} type="button" className="terrain-chip" data-empty={countFor(t.key)===0} aria-pressed={terrain===t.key} onClick={()=>setTerrain(terrain===t.key?null:t.key)} style={{['--chip' as string]:t.ink}}>{t.label} <span>{countFor(t.key)}</span></button>)}
    </div>
    <div className="where-toggle" role="group" aria-label="Where">
     {WHERE.map(w=><button key={w.key} type="button" aria-pressed={where===w.key} onClick={()=>setWhere(w.key)}>{w.label} <span>{countFor(terrain,w.key)}</span></button>)}
