@@ -36,6 +36,7 @@ footer{background:var(--ink);color:#C8D6CB}
 .contour-map{width:100%;height:auto;background:var(--paper-2);border:1px solid var(--line);border-radius:4px}
 .spot-height{font-family:var(--font-archivo),sans-serif;font-stretch:125%;font-weight:900;font-size:44px;transition:fill .5s ease}
 .spot-label{font-size:15px;fill:#56625C;font-weight:600}
+.spot-height,.spot-label{paint-order:stroke;stroke:#F6F8F2;stroke-width:6px;stroke-linejoin:round}
 
 .explorer-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin:36px 0 18px;padding-top:22px;border-top:2px solid var(--ink)}
 .terrain-picker{display:flex;flex-wrap:wrap;gap:8px}
