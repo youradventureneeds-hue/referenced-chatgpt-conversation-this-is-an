@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { TerrainExplorer, type ExplorerJob } from "@/components/terrain-explorer";
+import { HomeExplorer, type HomeJob } from "@/components/home-explorer";
 import { cardSummary, displayLocation } from "@/lib/listing-text.mjs";
 import { effectiveCategory } from "@/lib/terrain.mjs";
+import { facetsFor } from "@/lib/job-facets.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -14,26 +15,36 @@ export default async function Home() {
   });
 
   const isIndia = (country: string) => country.trim().toLowerCase() === "india";
-  const jobs: ExplorerJob[] = rawJobs
-    .map((job) => ({
+  const jobs: HomeJob[] = rawJobs
+    .map((job) => {
+      const category = effectiveCategory(job);
+      const facets = facetsFor({ ...job, category, jobType: job.workType });
+      return {
       id: job.id,
       title: job.title,
       slug: job.slug,
       summary: cardSummary(job.description, 180),
       jobType: job.workType,
-      category: effectiveCategory(job),
+      category,
       country: job.country,
       isIndia: isIndia(job.country),
       sponsorshipAvailable: job.visaSponsorship,
       location: displayLocation(job.region, job.country),
       organization: { name: job.organization.name, slug: job.organization.slug, verified: job.organization.verified },
-    }))
+      region: facets.region,
+      zone: facets.zone,
+      seasonKey: facets.season.key,
+      seasonLabel: facets.season.label,
+      months: facets.season.months,
+      certs: facets.certificates,
+    };
+    })
     // Indian roles first; within each group the newest stay on top.
     .sort((a, b) => Number(b.isIndia) - Number(a.isIndia));
 
   return (
     <main className="home">
-      <TerrainExplorer jobs={jobs} />
+      <HomeExplorer jobs={jobs} />
 
       <section className="route" aria-labelledby="route-heading">
         <h2 id="route-heading">From first season to expedition lead</h2>

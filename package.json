@@ -19,7 +19,7 @@
     "jobs:sync": "node scripts/syncJobs.mjs",
     "jobs:recategorize": "node scripts/recategorizeJobs.mjs",
     "jobs:boards": "node scripts/syncJobBoards.mjs",
-    "test:jobs": "node --test scripts/jobScraper.test.mjs scripts/jobCategories.test.mjs scripts/jobBoards.test.mjs",
+    "test:jobs": "node --test scripts/jobScraper.test.mjs scripts/jobCategories.test.mjs scripts/jobBoards.test.mjs scripts/jobFacets.test.mjs",
     "instagram:sync": "node scripts/syncInstagram.mjs",
     "instagram:discover": "node scripts/discoverInstagramSources.mjs",
     "test:instagram": "node --test scripts/instagram.test.mjs",
